@@ -12,6 +12,23 @@ from configs.asset_configs import *
 from controllers.backend import Backend
 from utils.setup_logger import setup_logger
 
+
+def rpy_error_to_world(error, current):
+    """Small wrapped xyz Euler increments in world torque axes.
+
+    For Rz(yaw) Ry(pitch) Rx(roll), the roll axis is Rz Ry ex,
+    the pitch axis Rz ey, and the yaw axis ez. Evaluate at mid-step.
+    Intended for local tracking away from Euler singularities.
+    """
+    dr, dp, dy = error.unbind(-1)
+    pitch = current[..., 1] + 0.5 * dp
+    yaw = current[..., 2] + 0.5 * dy
+    horizontal = torch.cos(pitch) * dr
+    c, s = torch.cos(yaw), torch.sin(yaw)
+    return torch.stack((c * horizontal - s * dp, s * horizontal + c * dp,
+                        dy - torch.sin(pitch) * dr), dim=-1)
+
+
 class PIDController(Backend):  # 继承Backend
     def __init__(self, P, I, D, setpoint, dt=0.01, output_limits=None, name="pid"):
         super().__init__()  # 调用Backend的__init__
@@ -40,6 +57,7 @@ class PIDController(Backend):  # 继承Backend
         self._current_orientation = None
         self._control_output = None
         self.enabled = True
+        self.world_frame_attitude = False
         self.prev_error = None
         self.integral = None
         self._ensure_state_buffers(self.setpoint)
@@ -145,6 +163,8 @@ class PIDController(Backend):  # 继承Backend
         
         raw_error = self.setpoint - current_state
         error = self._wrap_error(raw_error, self.setpoint, current_state)
+        if self.world_frame_attitude:
+            error[..., 3:] = rpy_error_to_world(error[..., 3:], orien)
 
         self.integral = self.integral + error * self.dt
 
@@ -152,21 +172,12 @@ class PIDController(Backend):  # 继承Backend
         I = self.Ki * self.integral
         error_diff = error - self.prev_error
 
-        for i in range(3, 6):
-            needs_wrap = torch.abs(error_diff[..., i]) > math.pi
-            if torch.any(needs_wrap):
-                positive = error_diff[..., i] > 0
-                error_diff[..., i] = torch.where(
-                    needs_wrap & positive,
-                    error_diff[..., i] - 2 * math.pi,
-                    error_diff[..., i],
-                )
-                error_diff[..., i] = torch.where(
-                    needs_wrap & (~positive),
-                    error_diff[..., i] + 2 * math.pi,
-                    error_diff[..., i],
-                )
-        
+        # Projected increments are vectors, not periodic Euler coordinates.
+        if not self.world_frame_attitude:
+            angles = error_diff[..., 3:]
+            angles[angles > math.pi] -= 2 * math.pi
+            angles[angles < -math.pi] += 2 * math.pi
+
         D = self.Kd * error_diff / self.dt
         
         self.prev_error = error.clone()
@@ -180,6 +191,7 @@ class PIDController(Backend):  # 继承Backend
         return pos_control, orien_control
     
     def reset(self):
+        self.world_frame_attitude = False
         self.Kp = self.init_P.clone()
         self.Ki = self.init_I.clone()
         self.Kd = self.init_D.clone()

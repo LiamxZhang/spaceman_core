@@ -43,7 +43,7 @@ APP_SETTINGS = {
 LIGHT_SETTINGS = {
     "enabled": True,
     "show_world_frame": True,
-    "active_preset": "left",
+    "active_preset": "right",
     "ambient_light": (0.08, 0.08, 0.08),
     "background_color": (0.04, 0.08, 0.12),
     "shadow": True,
@@ -229,8 +229,8 @@ SCENE_SETTINGS = {
     # TPV/debug cameras should set camera.debug=True so they do not enter this
     # renderer, because BatchRenderer requires all non-debug cameras to share
     # the same resolution.
-    #"renderer": gs.renderers.BatchRenderer(use_rasterizer=True),
-    "renderer":None,
+    "renderer": gs.renderers.BatchRenderer(use_rasterizer=True),
+    #"renderer":None,
     "rigid_options": gs.options.RigidOptions(
         gravity=(0, 0, 0),
         enable_collision=True,
@@ -246,7 +246,7 @@ SCENE_SETTINGS = {
         camera_fov=40,
     ),
     "vis_options": make_light_vis_options(),
-    "show_viewer": True,
+    "show_viewer": False,
     "show_FPS": False,
 }
 
@@ -275,7 +275,7 @@ TPV_CAM_SETTINGS = {
 
 PARALLEL_ENV_SETTINGS = {
     "num_envs": 1,
-    "env_spacing": (10.0, 10.0),
+    "env_spacing": (15.0, 15.0),
     "n_envs_per_row": None,
     "center_envs_at_origin": True,
     "background_anchor_env": "rendered_env",

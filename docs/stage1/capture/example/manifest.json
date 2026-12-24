@@ -1,0 +1,128 @@
+{
+  "scene_t": 0,
+  "seed": 0,
+  "backend": "rasterizer",
+  "genesis": "0.4.3",
+  "light": "left",
+  "effects": true,
+  "camera": {
+    "camera": {
+      "res": [
+        84,
+        84
+      ],
+      "pos": [
+        -1,
+        -1,
+        -1
+      ],
+      "lookat": [
+        0,
+        0,
+        0
+      ],
+      "fov": 82,
+      "GUI": false
+    },
+    "mount_link": "starlink_base_star_link",
+    "pos_offset": [
+      0.25,
+      0.5,
+      0.4
+    ],
+    "lookat_offset": [
+      -0.5,
+      0.55,
+      0.75
+    ],
+    "up_offset": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "image_effects": {
+      "solar_glare": {
+        "enabled": true,
+        "direction_source": "scene_light",
+        "light_index": 0,
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "strength": 1.0,
+        "probability": 1.0,
+        "broad_sigma_ratio": 0.22,
+        "small_sigma_ratio": 0.065,
+        "very_broad_sigma_ratio": 0.55,
+        "veil_sigma_ratio": 0.035,
+        "ghost_sigma_ratio": 0.1,
+        "broad_weight": 0.48,
+        "small_weight": 0.32,
+        "very_broad_weight": 0.12,
+        "veil_weight": 0.09,
+        "ghost_weight": 0.08,
+        "color": [
+          1.0,
+          0.97,
+          0.89
+        ]
+      }
+    },
+    "rl_obs": {
+      "enabled": true,
+      "channels_first": true,
+      "normalize": false,
+      "enable_recording": false,
+      "record_env_idx": 0,
+      "record_fps": 30,
+      "record_every_n_episodes": 10,
+      "episodes_per_video": 1,
+      "update_interval": 1,
+      "use_batch_renderer": true
+    },
+    "enable_recording": false,
+    "episodes_per_video": 1,
+    "enabled": false
+  },
+  "scene": "starlink_franka_capture",
+  "carrier": "franka_merge",
+  "target": "starlink",
+  "renderer": "Quadro P1000/PCIe/SSE2",
+  "layout": "uint8 CHW RGB",
+  "K": [
+    [
+      48.3154731032824,
+      0,
+      42.0
+    ],
+    [
+      0,
+      48.3154731032824,
+      42.0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "clipping_m": [
+    0.1,
+    20.0
+  ],
+  "state_ms": 15.764379990287125,
+  "render_read_ms": 1911.7860100232065,
+  "rows": [
+    {
+      "sample_id": "demo-A",
+      "env_idx": 0,
+      "sha256": "e8826967aba393c1418860fee3601df08dbf2f42759420769f01f536098a3f3f"
+    },
+    {
+      "sample_id": "demo-B",
+      "env_idx": 1,
+      "sha256": "de5aaf5f4cda841e31648b1f8738db44a5c989b34a243fe7c3ca64b6cfe8831c"
+    }
+  ]
+}
