@@ -1,0 +1,74 @@
+kind: satellite
+family_id: artificial2
+variant_id: artificial2
+capabilities:
+  can_be_grasped: true
+  can_host_manipulator: true
+links:
+  base: base_link
+morph:
+  spawn:
+    position:
+    - -2.0
+    - 0.0
+    - 0.5
+    euler:
+    - 90.0
+    - 0.0
+    - 45.0
+  scale: 1.0
+  fixed: false
+  collision: true
+  visualization: true
+  convexify: true
+  decompose_object_error_threshold: 0.0
+  coacd:
+    threshold: 0.05
+    max_convex_hull: -1
+    resolution: 10000
+    preprocess_mode: auto
+material:
+  gravity_compensation: 1.0
+pid:
+  enable_pid: false
+cameras: {}
+id: artificial2
+urdf: ../../../assets/registered_library/satellites/artificial2/satellite.urdf
+grasp_sites:
+- id: body_surface_candidate
+  link: base_link
+  position:
+  - -0.22911911390164835
+  - 1.1
+  - 0.35
+  quaternion:
+  - 0.7071067811865476
+  - 0.0
+  - -0.7071067811865476
+  - 0.0
+mount_site:
+  link: artificial2_mount
+  position:
+  - 0.0
+  - 0.0
+  - 0.0
+  euler:
+  - 0.0
+  - 0.0
+  - 0.0
+parameters:
+  calibration:
+    status: inspection_only
+    pending:
+    - grasp_site
+    - initial_task_pose
+    - tcp
+    - pid
+    - camera_extrinsics
+  mount_source: assets/urdf/satellites/artificial2/mount_config.json
+  components:
+    variant: artificial2
+    manipulator: null
+  grasp_site_status: candidate_not_grasp_validated
+  asset_status: geometry_candidate
+  task_ready: false

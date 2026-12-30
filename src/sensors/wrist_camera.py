@@ -2,6 +2,7 @@
 可给机械臂添加手腕部相机,需要在GenesisSim()初始化之后创建
 """
 
+from copy import deepcopy
 import torch
 
 # Extension APIs
@@ -44,7 +45,12 @@ class WristCamera(Backend):
     """
     def __init__(self, config=None):
         # 使用传入的配置或默认配置
-        self.config = config if config is not None else DEFAULT_WRIST_CAM_SETTINGS
+        self.config = deepcopy(
+            config if config is not None else DEFAULT_WRIST_CAM_SETTINGS
+        )
+        self.config["camera"]["res"] = tuple(
+            int(value) for value in self.config["camera"]["res"]
+        )
         
         # Add wrist camera to the scene
         self._scene = GenesisSim().scene
@@ -94,6 +100,13 @@ class WristCamera(Backend):
         # 转换为张量
         position = torch.tensor(position, dtype=self.datatype, device=self.device)
         quaternion = torch.tensor(quaternion, dtype=self.datatype, device=self.device)
+
+        # A single Genesis camera can only render one env at a time. When the
+        # robot state is batched, default to env 0 for wrist-camera rendering.
+        if position.dim() > 1:
+            position = position[0]
+        if quaternion.dim() > 1:
+            quaternion = quaternion[0]
         
         # 使用配置中的偏移参数计算相机位姿
         pos_offset = self.config.get("pos_offset", DEFAULT_WRIST_CAM_SETTINGS["pos_offset"])

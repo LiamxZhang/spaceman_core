@@ -1,0 +1,44 @@
+id: satellite_2__airbus_vispa
+kind: satellite_manipulator
+urdf: ../../../assets/registered_library/combinations/satellite_2__airbus_vispa.urdf
+components:
+  carrier: satellite_2
+  manipulator: airbus_vispa
+links:
+  base: base_link
+morph:
+  spawn:
+    position:
+    - 0.5
+    - 0.0
+    - 0.0
+    euler:
+    - 0.0
+    - 0.0
+    - 180.0
+  scale: 1.0
+  fixed: false
+  merge_fixed_links: false
+manipulator:
+  pid_apply_link: base_link
+cameras:
+  base:
+    mount_link: base_link
+parameters:
+  capture_capability: no_gripper_defined
+  calibration:
+    status: edited_requires_validation
+    pending:
+    - surface_support
+    - collision
+    - task_reachability
+    - grasp_site
+    - tcp
+    - dynamics
+  components:
+    carrier: satellite_2
+    manipulator: airbus_vispa
+  grasp_site_status: candidate_not_grasp_validated
+  asset_status: geometry_candidate
+  task_ready: false
+  geometry_revision: 20261112T084429877326Z
