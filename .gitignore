@@ -6,3 +6,18 @@ __pycache__/
 artifacts/
 /src/assets/registered_library/satellites/catch01/satellite.stl
 /src/assets/registered_library/satellites/scifi/satellite.stl
+
+# Training outputs
+/outputs/
+/src/outputs/
+
+# Recordings
+/recordings/
+/src/recordings/
+
+# Generated datasets
+/datasets/
+/src/datasets/
+
+# Experiment logs
+*.tfevents.*
